@@ -8,6 +8,7 @@ authors:
     affiliation: "International Information Technology University (IITU), Almaty, Kazakhstan"
 license: MIT
 version: "1.0.0"
+doi: 10.5281/zenodo.25210637
 date-released: "2026-12-15"
 repository-code: "https://github.com/d1nd1nok/medharm"
 keywords:

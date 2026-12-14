@@ -1,5 +1,8 @@
 # medharm — Adaptive Intensity and Noise Harmonization (AINH)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25210637.svg)](https://doi.org/10.5281/zenodo.25210637)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Reproducible codebase for **Adaptive Intensity and Noise Harmonization (AINH)** and comparative evaluation of classical and neural harmonization methods on heterogeneous multi-center medical images.
 
 - **Primary modality (chest radiography):** NIH ChestX-ray14 and CheXpert-v1.0-small (5 consensus pathologies, strict patient-level splits, ResNet-18 / ResNet-50, paired bootstrap over 3 seeds, plus CheXpert expert consensus test set).
