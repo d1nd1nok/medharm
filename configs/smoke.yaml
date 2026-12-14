@@ -1,0 +1,23 @@
+# Stage-0 smoke test on synthetic sources: checks I/O, all normalizers, metrics, seeding and runs.csv.
+_base_: base.yaml
+
+experiment:
+  name: smoke
+  output_dir: results/smoke
+
+data:
+  image_size: 256
+  sources: [site_a, site_b, site_c]
+  train_source: site_a     # reference for fitted methods (hist_match)
+
+smoke:
+  n_per_source: 24
+  toy_dir: data/toy
+
+normalizers:
+  - {name: raw}
+  - {name: minmax, params: {p_low: 0.5, p_high: 99.5}}
+  - {name: zscore, params: {clip_sigma: 3.0}}
+  - {name: hist_eq}
+  - {name: clahe, params: {clip_limit: 2.0, tile_grid: 8}}
+  - {name: hist_match, params: {n_quantiles: 256}}

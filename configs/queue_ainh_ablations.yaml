@@ -1,0 +1,32 @@
+# Experiment 4.3 — AINH ablations, one seed each (13 runs, ~4.8 h GPU). One seed is enough to
+# rank variants: the baseline spread over seeds was 0.001-0.002 AUC. Runs under the same
+# experiment name as 4.2, so make_tables.py sees one table.
+#   uv run python scripts/kaggle_ops.py push train --name ainh-abl \
+#       --config configs/queue_ainh_ablations.yaml --params nih chexpert
+_base_: base.yaml
+
+experiment:
+  name: ainh
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [42]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/tau095_{train_source}.npz", variant: tau095}
+    - name: ainh_table
+      params: {table: "data/norm_params/tau098_{train_source}.npz", variant: tau098}
+    - name: ainh_table    # component 1 only: is the noise component pulling its weight
+      params: {table: "data/norm_params/bright_only_{train_source}.npz", variant: bright_only}
+    - name: ainh_table    # component 2 only: how much comes from noise alone
+      params: {table: "data/norm_params/noise_only_{train_source}.npz", variant: noise_only}
+    - name: ainh_table    # global parameters instead of per-image
+      params: {table: "data/norm_params/global_{train_source}.npz", variant: global}
+    - name: ainh_table    # parameters per style cluster (GMM over the Stage 1 descriptors, BIC)
+      params: {table: "data/norm_params/cluster_{train_source}.npz", variant: cluster}
+    # Smoothing only. Experiment 4.1 measured it as a near-duplicate of the main variant when
+    # NIH is the reference (noise reaches sigma_ref either way, -0% vs -5%), and as a -53% miss
+    # when CheXpert is: only the second direction can tell the two apart.
+    - name: ainh_table
+      train_sources: [chexpert]
+      params: {table: "data/norm_params/smooth_only_{train_source}.npz", variant: smooth_only}

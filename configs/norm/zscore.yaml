@@ -1,0 +1,8 @@
+_base_: ../base.yaml
+
+experiment:
+  name: norm_zscore
+
+normalization:
+  name: zscore
+  params: {clip_sigma: 3.0}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "medharm: Adaptive Intensity and Noise Harmonization (AINH) for Heterogeneous Medical Images"
+type: software
+authors:
+  - family-names: Saduakassova
+    given-names: Dilnaz
+    affiliation: "International Information Technology University (IITU), Almaty, Kazakhstan"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/d1nd1nok/medharm"
+keywords:
+  - medical imaging
+  - image harmonization
+  - adaptive normalization
+  - chest radiography
+  - fundus photography
+  - domain shift
+  - Wasserstein barycenter
+  - SSIM

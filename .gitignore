@@ -1,0 +1,21 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Raw datasets and caches are local; fitted AINH parameter tables are tracked
+/data/*
+!/data/norm_params/
+
+# Per-run artifacts and checkpoints are local; the summary table is tracked
+results/runs/
+results/smoke/
+results/kaggle/
+!results/runs.csv
+
+# Credentials and logs
+kaggle.json
+logs/

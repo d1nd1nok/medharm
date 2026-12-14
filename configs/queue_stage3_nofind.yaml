@@ -1,0 +1,18 @@
+# Stage 3b (after the harmonization-review audit) — AINH with the reference fitted only on NIH
+# training images with none of the five findings (79% of the split), so Q_ref and sigma_ref carry
+# no disease prevalence. NIH -> CheXpert, ResNet-18, 3 seeds (3 runs, ~1.1 h GPU), compared with
+# AINH-Main by the paired bootstrap. Needs the table from its own params kernel:
+#   uv run python scripts/kaggle_ops.py push params --reference nih --variants nofind
+#   uv run python scripts/kaggle_ops.py push train --name stage3-nofind \
+#       --config configs/queue_stage3_nofind.yaml --params nih-nofind
+_base_: base.yaml
+
+experiment:
+  name: stage3
+
+queue:
+  train_sources: [nih]
+  seeds: [42, 43, 44]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/nofind_{train_source}.npz", variant: nofind}

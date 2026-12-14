@@ -1,0 +1,28 @@
+# Experiment 4.5 — seeds for the three ablations still on one (12 runs, ~4.2 h GPU).
+#
+# They carry two claims already written into the method section: that tau matters (0.90 and
+# 0.95 beat the baseline, 0.98 does not) and that per-image parameters beat global ones. Their
+# margins are 0.0016-0.0042, and moving `noise_only` from one seed to three shifted it by
+# 0.006 and reversed its conclusion — so these margins are inside the noise that one seed
+# leaves, and the claims cannot stand on them as they are.
+#
+# Split over two kernels so the directions run concurrently:
+#   push train --name ainh-s2-nih  --config configs/queue_ainh_seeds_tau.yaml \
+#       --params nih chexpert --set queue.train_sources=[nih]
+#   push train --name ainh-s2-chex --config configs/queue_ainh_seeds_tau.yaml \
+#       --params nih chexpert --set queue.train_sources=[chexpert]
+_base_: base.yaml
+
+experiment:
+  name: ainh
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [43, 44]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/tau095_{train_source}.npz", variant: tau095}
+    - name: ainh_table
+      params: {table: "data/norm_params/tau098_{train_source}.npz", variant: tau098}
+    - name: ainh_table
+      params: {table: "data/norm_params/global_{train_source}.npz", variant: global}

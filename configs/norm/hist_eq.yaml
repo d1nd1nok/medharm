@@ -1,0 +1,8 @@
+_base_: ../base.yaml
+
+experiment:
+  name: norm_hist_eq
+
+normalization:
+  name: hist_eq
+  params: {nbins: 256}

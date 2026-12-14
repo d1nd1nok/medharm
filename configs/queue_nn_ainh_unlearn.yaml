@@ -1,0 +1,13 @@
+# Neural-network baselines, block 1 hybrid — AINH, then site unlearning on the AINH images.
+# Same as queue_nn_unlearn.yaml with AINH-main as the normalizer. The unlabelled CheXpert training
+# images need AINH parameters too, so the table comes from the `full` params kernel, whose
+# main_nih.npz covers CheXpert train and val as well (same reference and search as main):
+#   uv run python scripts/kaggle_ops.py push params --reference nih --variants full
+#   uv run python scripts/kaggle_ops.py push train --name nn-ainh-unlearn \
+#       --config configs/queue_nn_ainh_unlearn.yaml --params nih-full
+_base_: queue_nn_unlearn.yaml
+
+queue:
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/main_{train_source}.npz", variant: main}

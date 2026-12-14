@@ -1,0 +1,25 @@
+# Local check of the training pipeline on a small cache (minutes on the Mac).
+#   uv run python scripts/build_cache.py --config configs/smoke_train.yaml
+#   uv run python scripts/run_queue.py  --config configs/smoke_train.yaml
+_base_: queue_baseline.yaml
+
+experiment:
+  name: smoke_train
+  output_dir: results/smoke
+
+paths:
+  cache_root: data/cache_smoke
+
+cache:
+  limits: {train: 2000, val: 500, test: 500, test_expert: null}
+
+train:
+  epochs: 1
+  num_workers: 4
+
+queue:
+  train_sources: [nih]
+  seeds: [42]
+  normalizers:
+    - {name: raw}
+    - {name: hist_match, params: {n_quantiles: 256}}

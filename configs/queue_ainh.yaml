@@ -1,0 +1,18 @@
+# Experiment 4.2 — AINH itself: tau = 0.90, two-sided noise, per-image parameters,
+# both transfer directions over 3 seeds (6 runs, ~2.2 h GPU).
+# Parameter tables come from the CPU job; {train_source} resolves to the direction of the run:
+#   uv run python scripts/kaggle_ops.py push params --reference nih
+#   uv run python scripts/kaggle_ops.py push params --reference chexpert
+#   uv run python scripts/kaggle_ops.py push train --name ainh --config configs/queue_ainh.yaml \
+#       --params nih chexpert
+_base_: base.yaml
+
+experiment:
+  name: ainh
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [42, 43, 44]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/main_{train_source}.npz", variant: main}

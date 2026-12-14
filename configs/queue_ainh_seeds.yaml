@@ -1,0 +1,25 @@
+# Experiment 4.4 — the ablations that carry claims, brought up to 3 seeds (12 runs, ~4.2 h GPU).
+# Only these three: component attribution rests on bright_only vs noise_only vs the main variant,
+# and the per-image-beats-cluster hypothesis of section 2.4 rests on cluster. global / tau095 /
+# tau098 stay at one seed — their distance from the main variant (0.012 / 0.002 / 0.008) is
+# either far outside the seed spread or far inside it, and a third seed settles neither.
+# Split over two kernels so the directions run concurrently:
+#   push train --name ainh-s-nih  --config configs/queue_ainh_seeds.yaml --params nih chexpert \
+#       --set queue.train_sources=[nih]
+#   push train --name ainh-s-chex --config configs/queue_ainh_seeds.yaml --params nih chexpert \
+#       --set queue.train_sources=[chexpert]
+_base_: base.yaml
+
+experiment:
+  name: ainh
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [43, 44]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/bright_only_{train_source}.npz", variant: bright_only}
+    - name: ainh_table
+      params: {table: "data/norm_params/noise_only_{train_source}.npz", variant: noise_only}
+    - name: ainh_table
+      params: {table: "data/norm_params/cluster_{train_source}.npz", variant: cluster}

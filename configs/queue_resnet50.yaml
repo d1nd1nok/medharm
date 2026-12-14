@@ -1,0 +1,28 @@
+# Experiment 4.6 — does the result hold on a second architecture (8 runs).
+#
+# Every run so far is ResNet-18, while `configs/base.yaml` intended the final table to be
+# ResNet-50; the stage-2 plan dropped it. The headline is +0.0073, small enough that a reader
+# is entitled to ask whether it is a property of the method or of one backbone.
+#
+# AINH against the two baselines that matter plus the floor, both directions, one seed. Run one
+# first to measure the real cost — ResNet-50 was 3.2x slower than ResNet-18 on the Mac, but the
+# Kaggle runs are partly bound by data loading, so the ratio there is unknown:
+#   push train --name r50-probe --config configs/queue_resnet50.yaml --params nih chexpert \
+#       --set queue.train_sources=[nih] 'queue.normalizers=[{name: ainh_table, params: {table: "data/norm_params/main_{train_source}.npz", variant: main}}]'
+_base_: base.yaml
+
+experiment:
+  name: ainh_r50
+
+model:
+  arch: resnet50
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [42]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/main_{train_source}.npz", variant: main}
+    - {name: hist_eq, params: {nbins: 256}}
+    - {name: hist_match, params: {n_quantiles: 256}}
+    - {name: raw}

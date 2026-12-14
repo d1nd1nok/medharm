@@ -1,0 +1,23 @@
+# Stage 3a (after the harmonization-review audit) — does random intensity augmentation during
+# training buy what AINH buys? Raw images + random gamma / contrast / brightness / noise, training
+# split only; NIH -> CheXpert, ResNet-18, 3 seeds (3 runs, ~1 h GPU). Compared with AINH-Main and
+# HistEq (same seeds) by the paired bootstrap. The noise range covers AINH's added noise and the
+# gamma range covers the brightness shifts AINH applies between the two sources.
+#   uv run python scripts/kaggle_ops.py push train --name stage3-aug --config configs/queue_stage3_aug.yaml
+_base_: base.yaml
+
+experiment:
+  name: stage3
+
+train:
+  intensity_aug:
+    gamma: [0.7, 1.4]
+    contrast: [0.8, 1.2]
+    brightness: [-0.1, 0.1]
+    noise_sigma: [0.0, 0.02]
+
+queue:
+  train_sources: [nih]
+  seeds: [42, 43, 44]
+  normalizers:
+    - name: raw

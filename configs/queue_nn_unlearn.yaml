@@ -1,0 +1,25 @@
+# Neural-network baselines, block 1 — site unlearning (Dinsdale, Jenkinson & Namburete, NeuroImage
+# 2021): the classifier is trained so that a domain head cannot tell NIH from CheXpert by its
+# features. Unlabelled CheXpert *training* images feed the domain head; their labels are never read.
+# NIH -> CheXpert, ResNet-18, 3 seeds (3 runs). CheXpert val is scored too (data.score_cross_val),
+# so the final architecture is chosen on it and the test split is used once.
+#   uv run python scripts/kaggle_ops.py push train --name nn-unlearn --config configs/queue_nn_unlearn.yaml
+_base_: base.yaml
+
+experiment:
+  name: nn
+
+data:
+  score_cross_val: true
+
+train:
+  unlearn:
+    target: chexpert
+    beta: 1.0          # weight of the confusion loss
+    warmup_epochs: 1   # first epoch: task + domain head only, as the paper pretrains both
+
+queue:
+  train_sources: [nih]
+  seeds: [42, 43, 44]
+  normalizers:
+    - name: raw

@@ -1,0 +1,8 @@
+_base_: ../base.yaml
+
+experiment:
+  name: norm_ainh
+
+normalization:
+  name: ainh
+  params: {tau: 0.90, noise: two_sided, mode: per_image}

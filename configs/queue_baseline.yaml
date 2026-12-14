@@ -1,0 +1,17 @@
+# Stage 1 baseline: 6 classical methods x 2 transfer directions x seeds.
+#   uv run python scripts/run_queue.py --config configs/queue_baseline.yaml
+_base_: base.yaml
+
+experiment:
+  name: baseline
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [42]               # add 43, 44 for the final table
+  normalizers:
+    - {name: raw}
+    - {name: minmax, params: {p_low: 0.5, p_high: 99.5}}
+    - {name: zscore, params: {clip_sigma: 3.0}}
+    - {name: hist_eq, params: {nbins: 256}}
+    - {name: clahe, params: {clip_limit: 2.0, tile_grid: 8}}
+    - {name: hist_match, params: {n_quantiles: 256}}

@@ -1,0 +1,8 @@
+_base_: ../base.yaml
+
+experiment:
+  name: norm_clahe
+
+normalization:
+  name: clahe
+  params: {clip_limit: 2.0, tile_grid: 8}

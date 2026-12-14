@@ -1,0 +1,24 @@
+{
+  "title": "medharm: Adaptive Intensity and Noise Harmonization (AINH) for Heterogeneous Medical Images",
+  "description": "Reproducible code for Adaptive Intensity and Noise Harmonization (AINH), classical intensity normalization baselines (Min-Max, Z-score, HistEq, CLAHE, HistMatch), neural harmonization baselines (CUT and Dinsdale unlearning), formal property verification, cross-center chest X-ray transfer experiments (NIH ChestX-ray14 and CheXpert), and second-modality image-level evaluation on colour fundus photography (APTOS 2019, IDRiD, Messidor-2).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Saduakassova, Dilnaz",
+      "affiliation": "International Information Technology University (IITU), Almaty, Kazakhstan"
+    }
+  ],
+  "keywords": [
+    "medical imaging",
+    "image harmonization",
+    "adaptive normalization",
+    "chest radiography",
+    "fundus photography",
+    "domain shift",
+    "optimal transport",
+    "Wasserstein barycenter",
+    "SSIM",
+    "deep learning"
+  ]
+}

@@ -1,0 +1,21 @@
+# Smoke run before experiment 4.2: both directions of the main variant on a small slice.
+# Checks what only a GPU kernel can check — that the parameter tables mount, that every image
+# a run touches is in its table, and that the queue does not quietly swallow a failure.
+#   uv run python scripts/kaggle_ops.py push train --name ainh-smoke \
+#       --config configs/queue_ainh_smoke.yaml --params nih chexpert
+_base_: base.yaml
+
+experiment:
+  name: ainhsmoke
+
+train:
+  epochs: 1
+  n_train: 2000
+  n_eval: 500
+
+queue:
+  train_sources: [nih, chexpert]
+  seeds: [42]
+  normalizers:
+    - name: ainh_table
+      params: {table: "data/norm_params/main_{train_source}.npz", variant: main}

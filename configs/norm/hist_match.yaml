@@ -1,0 +1,8 @@
+_base_: ../base.yaml
+
+experiment:
+  name: norm_hist_match
+
+normalization:
+  name: hist_match
+  params: {n_quantiles: 256}

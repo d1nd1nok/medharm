@@ -1,0 +1,50 @@
+# Base config: every experiment inherits from it via `_base_: base.yaml`.
+# Override from CLI:  uv run python scripts/x.py --config configs/... experiment.seed=7
+
+experiment:
+  name: base
+  seed: 42
+  deterministic: true
+  output_dir: results
+  device: auto            # auto = cuda (Kaggle) > mps (Mac) > cpu
+
+paths:
+  raw_root: data/raw      # downloaded datasets, one folder per source
+  cache_root: data/cache  # normalized + resized images, one folder per method
+
+data:
+  image_size: 256         # images are resized BEFORE normalization (resolution is unified first)
+  sources: [nih, chexpert]
+  optional_sources: [vindr]   # extra validation only
+  train_source: nih
+  test_sources: [nih, chexpert]   # in-domain test + every other source
+  labels: [Atelectasis, Cardiomegaly, Consolidation, Edema, Pleural Effusion]
+  frontal_only: true
+  uncertain_policy: ones  # CheXpert -1 labels -> 1 (U-Ones)
+  split: {val_frac: 0.1, by_patient: true}
+
+normalization:
+  name: raw
+  params: {}
+
+cache:                    # scripts/build_cache.py: random subset per split (null = all)
+  limits: {train: 30000, val: 5000, test: 10000, test_expert: null}
+  workers: 6
+
+model:
+  arch: resnet18          # resnet50 for the final table (Kaggle GPU)
+  pretrained: true
+  input_size: 224
+
+train:
+  epochs: 10
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  num_workers: 4
+  n_train: null           # null = whole cached train split; small numbers for smoke runs
+  n_eval: null
+  n_norm_fit: 1000        # images used to fit methods that need a reference (hist_match, adaptive)
+
+seeds: [42, 43, 44]       # each configuration is repeated over these seeds

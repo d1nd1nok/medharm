@@ -1,0 +1,28 @@
+# Image-level metrics for AINH and the classical baselines: W1 between sources, source
+# identifiability, SSIM/PSNR to the input, cost per image. No training.
+#   uv run python scripts/image_quality.py --config configs/queue_ainh_imgq.yaml --n 1000
+#
+# These carry the CheXpert->NIH claim: there AINH matches hist_match on AUC (0.7587 vs 0.7600),
+# so what has to be shown instead is the same AUC at better structure preservation and lower
+# source identifiability. `tag` keeps the variants apart — they all share the name `ainh`.
+# Note: `noise: "off"` is quoted because YAML 1.1 reads a bare `off` as false.
+_base_: base.yaml
+
+experiment:
+  name: imgq
+
+queue:
+  train_sources: [nih, chexpert]   # unused here; image_quality fits on each source in turn
+  seeds: [42]
+  normalizers:
+    - {name: raw}
+    - {name: hist_eq, params: {nbins: 256}}
+    - {name: hist_match, params: {n_quantiles: 256}}
+    - {tag: ainh-main, name: ainh, params: {tau: 0.90}}
+    - {tag: ainh-tau095, name: ainh, params: {tau: 0.95}}
+    - {tag: ainh-tau098, name: ainh, params: {tau: 0.98}}
+    - {tag: ainh-bright_only, name: ainh, params: {noise: "off"}}
+    - {tag: ainh-noise_only, name: ainh, params: {brightness: false}}
+    - {tag: ainh-smooth_only, name: ainh, params: {noise: smooth_only}}
+    - {tag: ainh-global, name: ainh, params: {mode: global}}
+    - {tag: ainh-cluster, name: ainh, params: {mode: cluster}}
