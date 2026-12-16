@@ -50,8 +50,12 @@ def normalization_tag(cfg: dict) -> str:
     # intensity augmentation and site unlearning are part of the method under comparison, so they
     # are part of the key; runs without them keep exactly the keys they always had
     t = cfg.get("train") or {}
-    if t.get("intensity_aug"):
-        tag += "+aug"
+    iaug = t.get("intensity_aug")
+    if iaug:
+        if "bezier_prob" in iaug and len(iaug) == 1:
+            tag += "+bezier"
+        else:
+            tag += "+aug"
     if t.get("unlearn"):
         tag += "+unlearn"
     return tag

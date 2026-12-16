@@ -1,13 +1,13 @@
 # medharm — Adaptive Intensity and Noise Harmonization (AINH)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25210637.svg)](https://doi.org/10.5281/zenodo.25210637)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25210636.svg)](https://doi.org/10.5281/zenodo.25210636)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Reproducible codebase for **Adaptive Intensity and Noise Harmonization (AINH)** and comparative evaluation of classical and neural harmonization methods on heterogeneous multi-center medical images.
 
 - **Primary modality (chest radiography):** NIH ChestX-ray14 and CheXpert-v1.0-small (5 consensus pathologies, strict patient-level splits, ResNet-18 / ResNet-50, paired bootstrap over 3 seeds, plus CheXpert expert consensus test set).
 - **Second modality (retinal fundus photography):** APTOS 2019, IDRiD, and Messidor-2 (`AINH-Lab`, lightness $L^*$ inside the retinal field of view).
-- **Baselines:** Raw, Min-Max, Z-score, Histogram Equalization (`hist_eq`), CLAHE, Wasserstein-2 Histogram Matching (`hist_match`), intensity augmentation (`+aug`), Contrastive Unpaired Translation (`CUT`), and adversarial domain unlearning (`Dinsdale`), plus hybrids with AINH.
+- **Baselines:** Raw, Min-Max, Z-score, Histogram Equalization (`hist_eq`), CLAHE, Wasserstein-2 Histogram Matching (`hist_match`), global monotonic cubic Bézier augmentation (`+bezier`, mask-free component of SLAug), intensity-plus-noise augmentation (`+aug`), Contrastive Unpaired Translation (`CUT`), and adversarial domain unlearning (`Dinsdale`), plus hybrids with AINH.
 
 ## Installation
 
@@ -38,10 +38,11 @@ src/medharm/
   utils/             Seeding, device selection (cuda > mps > cpu), CSV run logger
 configs/             Base config, per-method normalizer configs, and experiment queues
 scripts/             Data preparation, parameter-table generation, training, diagnostics, and bootstrap
-tests/               151 unit and property tests
+tests/               154 unit and property tests
 kaggle/              Kernel execution template for Kaggle GPU runs
 data/norm_params/    Precomputed AINH parameter tables (15 variants, ~7 MB) for reproducible GPU runs
-results/runs.csv     Complete run log (138 runs: configs, seeds, git commits, and test AUCs)
+results/runs.csv     Complete run log (149 runs: configs, seeds, git commits, and test AUCs)
+results/tables/      Patient-clustered bootstrap, target-free AUPRC/ECE/Brier, and test-only audit tables
 ```
 
 ## Implemented Normalization & Harmonization Methods
@@ -82,11 +83,17 @@ results/runs.csv     Complete run log (138 runs: configs, seeds, git commits, an
    uv run python scripts/run_queue.py --config configs/queue_baseline.yaml
    uv run python scripts/run_queue.py --config configs/queue_ainh.yaml
    uv run python scripts/run_queue.py --config configs/queue_stage3_aug.yaml
+   uv run python scripts/run_queue.py --config configs/queue_stage3_bezier.yaml
    uv run python scripts/run_queue.py --config configs/queue_nn_unlearn.yaml
    ```
-6. **Paired bootstrap, diagnostics & secondary metrics:**
+6. **Patient-clustered bootstrap, target-free audits & figures:**
    ```bash
-   uv run python scripts/make_bootstrap_table.py
+   uv run python scripts/patient_bootstrap.py
+   uv run python scripts/target_free_audit.py
+   uv run python scripts/image_quality_test.py
+   uv run python scripts/ols_site_effect_test_only.py
+   uv run python scripts/cnn_identifiability_test_only.py
+   uv run python scripts/make_paper_figures.py
    uv run python scripts/compare_nn_baselines.py
    uv run python scripts/nn_secondary_metrics.py
    uv run python scripts/fundus_experiment.py

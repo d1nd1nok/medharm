@@ -30,14 +30,34 @@ def random_affine(img: np.ndarray, rng: np.random.Generator, max_rot: float, max
     return cv2.warpAffine(img, m, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
 
-def intensity_augment(img: np.ndarray, rng: np.random.Generator, aug: dict) -> np.ndarray:
-    """Random gamma, contrast/brightness and additive Gaussian noise; output clipped to [0, 1].
+def bezier_augment(img: np.ndarray, rng: np.random.Generator, prob: float = 0.8) -> np.ndarray:
+    """Monotonic global cubic Bézier intensity randomization (Su et al., AAAI 2023, mask-free CXR form).
 
-    `aug` keys (all optional): gamma [lo, hi] — sampled log-uniformly; contrast [lo, hi] —
-    multiplicative about 0.5; brightness [lo, hi] — additive; noise_sigma [lo, hi] — std of the
-    added noise. A missing key leaves that part out.
+    Anchors P0=(0, 0) and P3=(1, 1) preserve radiographic polarity (air=dark, bone=bright).
+    Sorted random inner control points P1=(x1, y1), P2=(x2, y2) with x1<=x2, y1<=y2 guarantee a
+    smooth, strictly non-decreasing intensity mapping on [0, 1].
+    """
+    if rng.random() >= prob:
+        return img.astype(np.float32, copy=False)
+    x1, x2 = np.sort(rng.uniform(0.0, 1.0, size=2))
+    y1, y2 = np.sort(rng.uniform(0.0, 1.0, size=2))
+    t = np.linspace(0.0, 1.0, 256, dtype=np.float64)
+    u = 1.0 - t
+    bx = 3.0 * (u**2) * t * x1 + 3.0 * u * (t**2) * x2 + (t**3)
+    by = 3.0 * (u**2) * t * y1 + 3.0 * u * (t**2) * y2 + (t**3)
+    return np.interp(np.clip(img, 0.0, 1.0), bx, by).astype(np.float32)
+
+
+def intensity_augment(img: np.ndarray, rng: np.random.Generator, aug: dict) -> np.ndarray:
+    """Random intensity augmentation (Stage 3a gamma/contrast/brightness/noise and/or cubic Bézier).
+
+    `aug` keys (all optional): bezier_prob — probability of monotonic cubic Bézier remap (AAAI 2023);
+    gamma [lo, hi] — sampled log-uniformly; contrast [lo, hi] — multiplicative about 0.5;
+    brightness [lo, hi] — additive; noise_sigma [lo, hi] — std of the added noise.
     """
     out = img
+    if "bezier_prob" in aug:
+        out = bezier_augment(out, rng, prob=float(aug["bezier_prob"]))
     if "gamma" in aug:
         lo, hi = aug["gamma"]
         out = np.power(np.clip(out, 0.0, 1.0), np.exp(rng.uniform(np.log(lo), np.log(hi))))

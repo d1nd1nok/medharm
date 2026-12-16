@@ -1,0 +1,18 @@
+# Modern single-source DG augmentation baseline: global monotonic cubic Bézier intensity
+# randomization (mask-free CXR adaptation of Su et al., AAAI 2023 / SLAug), training split only.
+# NIH -> CheXpert, ResNet-18, 3 seeds; evaluated both standalone (raw+bezier) and paired with AINH
+# (ainh_table-main+bezier).
+_base_: base.yaml
+
+experiment:
+  name: stage3
+
+train:
+  intensity_aug:
+    bezier_prob: 0.8
+
+queue:
+  train_sources: [nih]
+  seeds: [42, 43, 44]
+  normalizers:
+    - name: raw

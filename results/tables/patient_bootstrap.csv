@@ -1,0 +1,59 @@
+block,arch,split,n_images,n_patients,method,n_seeds,auc,seed_std,lo,hi,reference,delta,delta_lo,delta_hi,p_not_better
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh+aug,3,0.71594,0.00321,0.71041,0.72135,hist_eq,0.01988,0.01725,0.02244,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,hist_match+aug,3,0.71352,0.00246,0.70822,0.71931,hist_eq,0.01746,0.01485,0.02005,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,hist_eq+aug,3,0.71197,0.00311,0.70674,0.7176,hist_eq,0.01591,0.01347,0.01841,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,raw+aug,3,0.70867,0.00459,0.70315,0.7145,hist_eq,0.0126,0.00962,0.01581,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh+bezier,3,0.70542,0.0034,0.69979,0.71105,hist_eq,0.00936,0.00661,0.01175,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-main,3,0.70341,0.00237,0.69796,0.70896,hist_eq,0.00734,0.00475,0.00954,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-nofind,3,0.70223,0.00309,0.69683,0.70788,hist_eq,0.00617,0.00364,0.00831,0.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-tau095,3,0.69947,0.00215,0.69375,0.70512,hist_eq,0.0034,0.0008,0.00592,0.003
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,raw+bezier,3,0.69857,0.00151,0.69284,0.70405,hist_eq,0.00251,-0.00048,0.00529,0.046
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,hist_eq,3,0.69606,0.00126,0.69048,0.70162,hist_eq,,,,
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-global,3,0.69585,0.00401,0.69032,0.70137,hist_eq,-0.00021,-0.00249,0.00213,0.593
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-cluster,3,0.69545,0.00056,0.69022,0.70097,hist_eq,-0.00061,-0.00307,0.00172,0.705
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-bright_only,3,0.69475,0.00585,0.68939,0.70026,hist_eq,-0.00131,-0.00353,0.00075,0.894
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,hist_match,3,0.69377,0.00439,0.68835,0.69933,hist_eq,-0.00229,-0.00478,0.00015,0.968
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,raw,3,0.69285,0.0037,0.68739,0.69835,hist_eq,-0.00321,-0.0064,-0.0004,0.982
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-tau098,3,0.69275,0.00384,0.68754,0.69835,hist_eq,-0.00331,-0.00643,-0.00026,0.98
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,zscore,3,0.69238,0.00152,0.68688,0.6981,hist_eq,-0.00368,-0.00646,-0.001,0.995
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,ainh-noise_only,3,0.69202,0.00536,0.68632,0.69753,hist_eq,-0.00404,-0.00736,-0.0009,0.991
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,minmax,3,0.69027,0.00131,0.68427,0.69597,hist_eq,-0.00579,-0.00892,-0.00281,1.0
+NIH -> CheXpert (ResNet-18),resnet18,test_chexpert,10000,5906,clahe,3,0.68934,0.01084,0.68381,0.695,hist_eq,-0.00672,-0.00996,-0.00369,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,hist_match,3,0.75996,0.00175,0.74911,0.77075,hist_match,,,,
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-global,3,0.75989,0.0021,0.74876,0.77076,hist_match,-7e-05,-0.00156,0.00142,0.535
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,hist_eq,3,0.75947,0.00236,0.74821,0.77008,hist_match,-0.00049,-0.00251,0.00159,0.669
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-main,3,0.75868,0.00246,0.74816,0.76917,hist_match,-0.00128,-0.00427,0.00174,0.791
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-cluster,3,0.75728,0.00353,0.74642,0.76809,hist_match,-0.00268,-0.00534,-7e-05,0.975
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-bright_only,3,0.75726,0.00154,0.74627,0.76778,hist_match,-0.00269,-0.00484,-0.00072,0.997
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-smooth_only,1,0.75677,,0.74519,0.76797,hist_match,-0.00319,-0.00684,0.00022,0.97
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,zscore,3,0.75541,0.00249,0.74462,0.76612,hist_match,-0.00454,-0.00729,-0.00154,0.999
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-tau095,3,0.74541,0.0031,0.73443,0.75633,hist_match,-0.01455,-0.01851,-0.01021,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,minmax,3,0.74291,0.0009,0.73198,0.754,hist_match,-0.01704,-0.02134,-0.01275,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-tau098,3,0.74063,0.00262,0.7297,0.75151,hist_match,-0.01933,-0.02356,-0.01475,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,raw,3,0.73987,0.00073,0.72887,0.75125,hist_match,-0.02009,-0.02409,-0.01588,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,clahe,3,0.73955,0.00607,0.72838,0.75033,hist_match,-0.02041,-0.02494,-0.01589,1.0
+CheXpert -> NIH (ResNet-18),resnet18,test_nih,10000,1813,ainh-noise_only,3,0.73709,0.00137,0.72608,0.74818,hist_match,-0.02287,-0.02748,-0.01818,1.0
+NIH -> CheXpert (ResNet-50),resnet50,test_chexpert,10000,5906,ainh-main,3,0.69272,0.00365,0.68724,0.69829,hist_eq,0.00991,0.00711,0.01279,0.0
+NIH -> CheXpert (ResNet-50),resnet50,test_chexpert,10000,5906,hist_eq,3,0.68281,0.00658,0.67758,0.68853,hist_eq,,,,
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,hist_match+aug,3,0.8363,0.01003,0.81071,0.86319,raw,0.03647,0.02152,0.0533,0.0
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh+bezier,3,0.83467,0.00516,0.80987,0.86177,raw,0.03484,0.01879,0.05144,0.0
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh+aug,3,0.83369,0.00748,0.80736,0.86159,raw,0.03385,0.0174,0.05159,0.0
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-global,3,0.82491,0.0082,0.79818,0.85235,raw,0.02507,0.00829,0.04291,0.003
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,hist_eq+aug,3,0.8245,0.01485,0.79707,0.85201,raw,0.02466,0.00968,0.0406,0.0
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-main,3,0.82446,0.0031,0.79685,0.85086,raw,0.02462,0.00859,0.0427,0.002
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-nofind,3,0.82412,0.00732,0.79558,0.85023,raw,0.02428,0.00809,0.04097,0.006
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,raw+bezier,3,0.8185,0.00231,0.79069,0.84592,raw,0.01867,0.00434,0.0325,0.005
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,raw+aug,3,0.81815,0.00632,0.78886,0.84671,raw,0.01832,0.00337,0.03492,0.013
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,hist_match,3,0.81535,0.02221,0.78694,0.84273,raw,0.01552,-0.00112,0.03287,0.036
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-tau095,3,0.81274,0.01177,0.7854,0.8415,raw,0.0129,-0.00158,0.02833,0.046
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,hist_eq,3,0.81152,0.00918,0.78098,0.84276,raw,0.01169,-0.00678,0.02976,0.095
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-cluster,3,0.81033,0.01409,0.78176,0.83932,raw,0.01049,-0.00668,0.02799,0.113
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-bright_only,3,0.80857,0.01895,0.77744,0.83914,raw,0.00874,-0.00879,0.0263,0.165
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,minmax,3,0.80691,0.00909,0.77488,0.83822,raw,0.00708,-0.00674,0.02119,0.165
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,raw,3,0.79983,0.00707,0.76969,0.82936,raw,,,,
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,zscore,3,0.7994,0.02392,0.77067,0.82719,raw,-0.00043,-0.015,0.01597,0.53
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-tau098,3,0.79625,0.02023,0.76532,0.82479,raw,-0.00358,-0.02238,0.01488,0.656
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,clahe,3,0.79431,0.02044,0.76375,0.82318,raw,-0.00552,-0.01928,0.00809,0.797
+NIH -> CheXpert Expert (ResNet-18),resnet18,test_expert_chexpert,202,200,ainh-noise_only,3,0.78943,0.008,0.75626,0.82123,raw,-0.0104,-0.02718,0.00381,0.906
+NIH -> CheXpert Expert (ResNet-50),resnet50,test_expert_chexpert,202,200,ainh-main,3,0.78966,0.01201,0.75923,0.82119,hist_eq,0.01124,-0.00716,0.02908,0.102
+NIH -> CheXpert Expert (ResNet-50),resnet50,test_expert_chexpert,202,200,hist_eq,3,0.77842,0.0098,0.7463,0.80997,hist_eq,,,,

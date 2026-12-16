@@ -65,12 +65,25 @@ def _mean_auc(runs: list[tuple[np.ndarray, np.ndarray]], idx: np.ndarray | None 
     return float(np.mean([macro_auc(p, t, idx) for p, t in runs]))
 
 
+def _cluster_indices(groups: np.ndarray, n: int) -> list[np.ndarray]:
+    """Map each unique group (e.g. patient_id) to its row indices in deterministic sorted order."""
+    groups = np.asarray(groups)
+    if len(groups) != n:
+        raise ValueError(f"groups length ({len(groups)}) must match test set size ({n})")
+    _, inv = np.unique(groups, return_inverse=True)
+    order = np.argsort(inv, kind="stable")
+    sorted_inv = inv[order]
+    splits = np.flatnonzero(np.diff(sorted_inv)) + 1
+    return np.split(order, splits)
+
+
 def paired_bootstrap(
     scores: dict[str, Runs],
     reference: str | None = None,
     n_boot: int = 1000,
     alpha: float = 0.05,
     seed: int = 0,
+    groups: np.ndarray | None = None,
 ) -> dict[str, dict[str, float]]:
     """Percentile intervals for each method's AUC and for its difference from `reference`.
 
@@ -79,16 +92,24 @@ def paired_bootstrap(
     uncertainty of the seed-averaged performance and the seed spread stays a separate number.
     All arrays must cover the *same* test images in the same order — `predict_runs.py` stores
     row ids so that alignment can be checked before calling.
+
+    When `groups` (e.g. patient_id per image) is provided, performs a paired cluster bootstrap:
+    whole patients are sampled with replacement, preserving within-patient correlation.
     """
     runs = {name: _as_runs(value) for name, value in scores.items()}
     n = len(next(iter(runs.values()))[0][0])
     if any(len(p) != n for rs in runs.values() for p, _ in rs):
         raise ValueError("methods must be scored on the same test images")
+    clusters = _cluster_indices(groups, n) if groups is not None else None
     rng = np.random.default_rng(seed)
 
     draws = {name: np.empty(n_boot) for name in runs}
     for b in range(n_boot):
-        idx = rng.integers(0, n, n)
+        if clusters is None:
+            idx = rng.integers(0, n, n)
+        else:
+            picked = rng.integers(0, len(clusters), len(clusters))
+            idx = np.concatenate([clusters[g] for g in picked])
         for name, rs in runs.items():
             draws[name][b] = _mean_auc(rs, idx)
 

@@ -107,3 +107,29 @@ def test_seed_lists_must_also_align():
     a, t = synthetic(n=400, seed=12)
     with pytest.raises(ValueError, match="same test images"):
         paired_bootstrap({"m": [(a, t), (a[:100], t[:100])]}, n_boot=10)
+
+
+def test_cluster_bootstrap_matches_image_level_when_singleton_groups():
+    a, t = synthetic(n=400, gap=1.0, seed=13)
+    b = a + 0.12 * t
+    groups = np.arange(len(a))
+    img_res = paired_bootstrap({"a": (a, t), "b": (b, t)}, reference="a", n_boot=200, seed=0)
+    clu_res = paired_bootstrap({"a": (a, t), "b": (b, t)}, reference="a", n_boot=200, seed=0, groups=groups)
+    assert clu_res == img_res
+
+
+def test_cluster_bootstrap_widens_ci_under_within_patient_correlation():
+    """Repeated identical images per patient carry less effective N, so cluster CIs must be wider."""
+    a_pt, t_pt = synthetic(n=100, gap=0.8, seed=14)
+    a = np.repeat(a_pt, 5, axis=0)
+    t = np.repeat(t_pt, 5, axis=0)
+    groups = np.repeat(np.arange(100), 5)
+    img_ci = paired_bootstrap({"m": (a, t)}, n_boot=300, seed=0)["m"]
+    clu_ci = paired_bootstrap({"m": (a, t)}, n_boot=300, seed=0, groups=groups)["m"]
+    assert (clu_ci["hi"] - clu_ci["lo"]) > 1.5 * (img_ci["hi"] - img_ci["lo"])
+
+
+def test_cluster_bootstrap_rejects_wrong_group_length():
+    a, t = synthetic(n=200, seed=15)
+    with pytest.raises(ValueError, match="groups length"):
+        paired_bootstrap({"m": (a, t)}, n_boot=10, groups=np.arange(100))
