@@ -1,7 +1,7 @@
 [project]
 name = "medharm"
-version = "0.1.0"
-description = "Adaptive normalization of heterogeneous medical images for training-set construction"
+version = "1.2.0"
+description = "Structure-bounded adaptive intensity and noise harmonization (AINH) for cross-institutional chest radiography classification"
 authors = [
     { name = "d1nd1nok", email = "dilnaz.saduakasova.05@mail.ru" }
 ]

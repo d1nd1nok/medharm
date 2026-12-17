@@ -354,45 +354,106 @@ def make_fig2() -> None:
 
 
 def make_fig4() -> None:
-    """Fig. 4: (a) Strictly test-only signed OLS conditional site effects; (b) Test-only balanced CNN identifiability."""
+    """Fig. 4: (a) Strictly test-only signed OLS site effects across all 13 descriptors; (b) Balanced CNN identifiability."""
     c_df = pd.read_csv(ROOT / "results" / "biology" / "c_source_effect_test_only.csv")
     c_nih = c_df[c_df["reference"] == "nih"]
 
     j3 = pd.read_csv(ROOT / "results" / "biology" / "cnn_identifiability_test_only.csv")
     j3_bal = j3[(j3["subset"] == "balanced_test") & (j3["space"] == "trained")]
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.55, 3.45), gridspec_kw={"height_ratios": [0.95, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.55, 4.15), gridspec_kw={"height_ratios": [1.45, 1.0]})
 
-    # (a) Signed OLS site effect across 3 key descriptors (strictly test-only: 442 NIH test + 9,999 Chx test)
-    feats = ["std", "dynamic_range", "noise_sigma"]
-    flabels = ["RMS Contrast", "Dynamic Range", "Noise Scale"]
-    methods_a = [("raw", "Raw", "#707070"), ("hm", "HistMatch", "#d96b27"), ("ainh", "AINH-Main", "#2b78b8")]
+    # (a) Signed OLS site effect across ALL 13 descriptors (strictly test-only: 442 NIH + 9,999 AP/PA Chx)
+    feat_meta = [
+        ("std", "RMS Contrast"),
+        ("p95", "95th Percentile"),
+        ("p99", "99th Percentile"),
+        ("dynamic_range", "Dynamic Range"),
+        ("entropy", "Shannon Entropy"),
+        ("noise_sigma", "Wavelet Noise σ"),
+        ("mean", "Mean Intensity"),
+        ("frac_white", "White-Clip Frac."),
+        ("p05", "5th Percentile"),
+        ("frac_black", "Black-Clip Frac."),
+        ("michelson", "Michelson Contr."),
+        ("p01", "1st Percentile"),
+        ("p50", "Median Intensity"),
+    ]
+    # Order so largest |Raw beta| appears at the top
+    feat_meta = list(reversed(feat_meta))
+    feats = [f for f, _ in feat_meta]
+    flabels = [lbl for _, lbl in feat_meta]
     y = np.arange(len(feats))
-    h = 0.25
 
-    ax1.axvline(0.0, color="#333333", lw=0.8, zorder=2)
-    all_v = []
-    for i, (mkey, mname, col) in enumerate(methods_a):
-        vals = [float(c_nih[(c_nih["method"] == mkey) & (c_nih["feature"] == f)]["source_beta_sd"].iloc[0]) for f in feats]
-        all_v.extend(vals)
-        offset = (i - 1) * h
-        bars = ax1.barh(y + offset, vals, height=h * 0.92, color=col, label=mname, zorder=3)
-        for b, v in zip(bars, vals):
-            ha = "left" if v >= 0 else "right"
-            dx = 0.07 if v >= 0 else -0.07
-            ax1.text(v + dx, b.get_y() + b.get_height() / 2, f"{v:+.2f}", va="center", ha=ha, fontsize=6.6, color="#222222")
+    ax1.axvline(0.0, color="#222222", lw=0.85, zorder=2)
+    for yi in y:
+        if yi % 2 == 0:
+            ax1.axhspan(yi - 0.5, yi + 0.5, color="#f6f7f9", zorder=0)
+
+    vals_map = {}
+    for mkey in ("raw", "hm", "ainh"):
+        vals_map[mkey] = [
+            float(c_nih[(c_nih["method"] == mkey) & (c_nih["feature"] == f)]["source_beta_sd"].iloc[0])
+            for f in feats
+        ]
+
+    # Subtle horizontal span lines connecting min to max per descriptor
+    for yi in y:
+        xs = [vals_map["raw"][yi], vals_map["hm"][yi], vals_map["ainh"][yi]]
+        ax1.plot([min(xs), max(xs)], [yi, yi], color="#cfd5dc", lw=0.9, zorder=2)
+
+    # Markers with slight vertical jitter only where HistMatch & AINH overlap at 0.00 (frac_white)
+    ax1.scatter(vals_map["raw"], y, marker="s", s=20, color="#666666", label="Raw", zorder=3)
+    ax1.scatter(vals_map["hm"], y - 0.10, marker="^", s=24, color="#d96b27", label="HistMatch", zorder=4)
+    ax1.scatter(vals_map["ainh"], y + 0.10, marker="o", s=24, color="#1f6eb0", label="AINH-Main", zorder=5)
+
+    # Highlight Wavelet Noise σ reduction (94% drop: +2.78 -> +0.17 vs HM +1.87)
+    idx_noise = feats.index("noise_sigma")
+    ax1.annotate(
+        "+0.17",
+        (vals_map["ainh"][idx_noise], idx_noise + 0.10),
+        xytext=(6, 0),
+        textcoords="offset points",
+        ha="left",
+        va="center",
+        fontsize=6.3,
+        fontweight="bold",
+        color="#1f6eb0",
+    )
 
     ax1.set_yticks(y)
-    ax1.set_yticklabels(flabels)
-    vmin, vmax = min(all_v), max(all_v)
-    ax1.set_xlim(min(-1.8, vmin - 0.85), max(2.8, vmax + 0.85))
-    ax1.set_ylim(-0.55, 2.75)
-    ax1.set_xlabel(r"Signed Conditional Site Effect $\beta_{\mathrm{site}}$ (SD units)")
-    ax1.set_title("(a) Test-Only Signed Site Effect (442 NIH + 9,999 Chx)", pad=14)
-    ax1.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.12), handlelength=1.0, columnspacing=1.0)
+    ax1.set_yticklabels(flabels, fontsize=6.8)
+    ax1.set_xlim(-2.95, 4.65)
+    ax1.set_ylim(-0.65, len(feats) - 0.35)
+    ax1.set_xticks([-2, -1, 0, 1, 2, 3, 4])
+    ax1.set_xlabel(r"Signed Conditional Site Effect $\beta_{\mathrm{site}}$ (SD units)", fontsize=7.5)
+    ax1.set_title("(a) All 13 Descriptors: Test-Only Site Effect (Ref: NIH)", fontsize=7.8, pad=14)
+    ax1.legend(
+        frameon=False,
+        ncol=3,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.10),
+        handletextpad=0.3,
+        columnspacing=0.9,
+        fontsize=7.0,
+    )
+    mean_raw = float(np.mean(np.abs(vals_map["raw"])))
+    mean_hm = float(np.mean(np.abs(vals_map["hm"])))
+    mean_ainh = float(np.mean(np.abs(vals_map["ainh"])))
+    ax1.text(
+        0.985,
+        0.22,
+        f"Mean $|\\beta|$ (all 13):\nRaw {mean_raw:.2f}\nHM {mean_hm:.2f}\nAINH {mean_ainh:.2f}",
+        transform=ax1.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=6.0,
+        color="#333333",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": "#dddddd", "alpha": 0.94},
+    )
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.grid(axis="x", color="#e4e4e4", lw=0.5)
+    ax1.grid(axis="x", color="#e4e4e4", lw=0.5, zorder=1)
     ax1.set_axisbelow(True)
 
     # (b) Strictly test-only balanced CNN identifiability (clean non-overlapping labels)
@@ -424,15 +485,15 @@ def make_fig4() -> None:
 
     ax2.set_xlim(0.18, 0.56)
     ax2.set_ylim(0.964, 1.003)
-    ax2.set_xlabel("Covariance-Normalized Fréchet Distance Ratio")
-    ax2.set_ylabel("Test-Only CNN Source AUC")
-    ax2.set_title("(b) Held-Out Balanced Test CNN Source Identifiability")
+    ax2.set_xlabel("Covariance-Normalized Fréchet Distance Ratio", fontsize=7.5)
+    ax2.set_ylabel("Test-Only CNN Source AUC", fontsize=7.5)
+    ax2.set_title("(b) Held-Out Balanced Test CNN Source Identifiability", fontsize=7.8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(color="#e4e4e4", lw=0.5)
     ax2.set_axisbelow(True)
 
-    fig.tight_layout(h_pad=1.2)
+    fig.tight_layout(h_pad=1.05)
     fig.savefig(OUT / "fig4_dual_axis_audit.png", dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     print("Wrote", OUT / "fig4_dual_axis_audit.png")

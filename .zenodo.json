@@ -1,6 +1,6 @@
 {
-  "title": "medharm: Adaptive Intensity and Noise Harmonization (AINH) for Heterogeneous Medical Images",
-  "description": "Reproducible code for Adaptive Intensity and Noise Harmonization (AINH), classical intensity normalization baselines (Min-Max, Z-score, HistEq, CLAHE, HistMatch), neural harmonization baselines (CUT and Dinsdale unlearning), formal property verification, cross-center chest X-ray transfer experiments (NIH ChestX-ray14 and CheXpert), and second-modality image-level evaluation on colour fundus photography (APTOS 2019, IDRiD, Messidor-2).",
+  "title": "medharm: Structure-Bounded Adaptive Intensity and Noise Harmonization (AINH) for Cross-Institutional Chest Radiography Classification",
+  "description": "Reproducible code, precomputed parameter tables, and strictly test-only audit outputs for the IEEE DG 2027 paper 'Structure-Bounded Adaptive Intensity and Noise Harmonization for Cross-Institutional Chest Radiography Classification'. Covers AINH (partial 1D Wasserstein-2 quantile interpolation and two-sided wavelet noise matching under a hard SSIM floor), six classical normalizers (raw, Min-Max, Z-score, HistEq, CLAHE, HistMatch), global monotonic cubic Bezier DG (+bezier), intensity-plus-noise augmentation controls (+aug), bidirectional ResNet-18 and single-direction ResNet-50 transfer on NIH ChestX-ray14 and CheXpert-v1.0-small, patient-clustered paired bootstrap, and test-only dual-axis audits (13-descriptor OLS site effects, descriptor pathology AUC retention, and balanced CNN source identifiability).",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -10,14 +10,14 @@
     }
   ],
   "keywords": [
-    "medical imaging",
-    "image harmonization",
-    "adaptive normalization",
     "chest radiography",
-    "fundus photography",
     "domain shift",
+    "image harmonization",
+    "adaptive intensity normalization",
+    "wavelet noise",
     "optimal transport",
     "Wasserstein barycenter",
+    "structural similarity",
     "SSIM",
     "deep learning"
   ]
